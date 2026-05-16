@@ -1,0 +1,293 @@
+You are building a premium creative agency website. This is STEP 2 of 5.
+
+YOUR ONLY JOB: Create 3 award-winning animation sections.
+
+ASSUMES COMPLETED: STEP 1 (Hero3D, types, mock data, all dependencies installed)
+
+---
+
+## STEP 2: PREMIUM ANIMATION SECTIONS
+
+Create 3 new files in components/sections/
+
+---
+
+### 1. components/sections/ScrollRibbon.tsx
+
+FLUID RIBBON ANIMATION with smooth scroll and dynamic shader effects.
+
+REQUIREMENTS:
+- Lenis.js smooth scrolling (normalize mouse/trackpad across browsers)
+- GSAP ScrollTrigger for animation sequencing
+- Custom GLSL vertex/fragment shader for dynamic ribbon
+- SVG ribbon path that warps based on scroll velocity
+- Text reveal animations synced to ribbon entrance
+- Headline text: "Bold Ideas, Brought to Life" (customizable)
+- Text fades in as ribbon appears
+- Shader calculates elastic wave based on scroll speed
+- 60+ FPS GPU performance
+
+SHADER CONCEPT:
+```glsl
+// Vertex shader
+varying vec2 vUv;
+
+void main() {
+  vec3 newPos = position;
+  float wave = sin(uv.x * 10.0 + scrollVelocity) * amplitude;
+  newPos.y += wave;
+  gl_Position = projectionMatrix * modelViewMatrix * vec4(newPos, 1.0);
+  vUv = uv;
+}
+
+// Fragment shader
+uniform float scrollProgress;
+void main() {
+  vec2 uv = vUv;
+  float wave = sin(uv.x * 10.0 + scrollProgress * 2.0) * 0.1;
+  uv.y += wave;
+  vec3 color = vec3(0.2, 0.5, 1.0); // Blue ribbon
+  gl_FragColor = vec4(color, 1.0);
+}
+```
+
+ANIMATION SEQUENCE:
+- Lenis initializes smooth scroll on mount
+- On scroll start, ribbon begins waving
+- Text fades in with staggered word animations
+- Scroll speed affects wave amplitude
+- Fast scroll = bigger waves
+- Slow scroll = subtle motion
+- All driven by ScrollTrigger linked to scroll progress
+
+STRUCTURE:
+```tsx
+import Lenis from '@studio-freight/lenis';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useEffect, useRef } from 'react';
+
+export default function ScrollRibbon() {
+  // Lenis setup
+  // Canvas + shader setup
+  // GSAP ScrollTrigger animation
+  // Text reveal stagger
+  // Return canvas + text container
+}
+```
+
+---
+
+### 2. components/sections/ParallaxGrid.tsx
+
+ASYMMETRIC PARALLAX GRID with depth perception and element expansion.
+
+REQUIREMENTS:
+- CSS Grid overlapping layout (5-8 video/image mockups)
+- Asymmetric positioning (some offset, some overlapped)
+- GPU transforms ONLY: transform: translate3d(x, y, 0)
+- NO position/top/left changes (causes jank)
+- GSAP ScrollTrigger for each element with unique parallax speed
+- Foreground elements move slower (closer feel)
+- Background elements move faster (distant feel)
+- GSAP Flip plugin for element expansion transitions
+- Click a card → expands to full viewport showcase
+- Hover effects on desktop
+- Intersection Observer for entrance animations
+- Mobile: stack vertically, no parallax
+- 60+ FPS fluidity maintained
+
+PARALLAX FORMULA:
+```javascript
+ScrollTrigger.create({
+  trigger: element,
+  onUpdate: (self) => {
+    const parallaxMultiplier = depth; // 0.3 (foreground) to 0.8 (background)
+    const yOffset = self.getVelocity() * parallaxMultiplier;
+    gsap.to(element, {
+      y: yOffset,
+      duration: 0.1,
+      ease: "none",
+      overwrite: "auto"
+    });
+  }
+});
+```
+
+EXPANSION TRANSITION:
+- Click card → Flip plugin captures current state
+- Card animates to full viewport (position fixed, centered)
+- Simultaneously fades to larger image/video
+- Zero visual discontinuity
+- ESC or click outside → flip back to grid
+
+LAYOUT:
+```css
+grid-template-columns: repeat(3, 1fr);
+grid-template-rows: repeat(3, auto);
+
+/* Stagger positioning */
+.card:nth-child(1) { grid-column: 1 / 2; grid-row: 1 / 2; }
+.card:nth-child(2) { grid-column: 2 / 4; grid-row: 1 / 3; margin-top: -40px; }
+.card:nth-child(3) { grid-column: 1 / 2; grid-row: 2 / 4; margin-top: -20px; }
+/* etc - create overlapping feel */
+```
+
+STRUCTURE:
+```tsx
+import gsap from 'gsap';
+import Flip from 'gsap/Flip';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useEffect, useRef } from 'react';
+
+export default function ParallaxGrid() {
+  // Grid layout with cards
+  // Parallax speed assignment per card
+  // Flip expansion setup
+  // Scroll triggers
+  // Return grid container
+}
+```
+
+---
+
+### 3. components/sections/FeaturedWork.tsx
+
+CLIP-PATH TEXT REVEALS with staggered project card animations.
+
+REQUIREMENTS:
+- Splitting.js for automatic text segmentation (words/chars)
+- CSS clip-path for text reveal (inset property animation)
+- Staggered entrance: image → tags → title → description
+- Each layer has 0.05-0.1s delay
+- Smooth easing curves (power2.out)
+- 2-column layout (desktop), 1-column (mobile)
+- High-res image mockups
+- Intersection Observer triggers animations when visible
+- Bold typography hierarchy
+- Clean whitespace
+
+TEXT REVEAL PATTERN:
+```javascript
+// Splitting breaks text into word spans
+const result = Splitting({ target: titleElement, by: 'words' });
+
+// Animate each word sliding up
+gsap.to(result.words, {
+  duration: 0.6,
+  clipPath: 'inset(0 0 0 0)',      // from inset(100% 0 0 0)
+  stagger: 0.05,
+  ease: 'power2.out'
+});
+```
+
+CLIP-PATH CSS (initial state):
+```css
+.reveal-text {
+  clip-path: inset(100% 0 0 0);  /* hidden below */
+  will-change: clip-path;
+}
+```
+
+ANIMATION TIMELINE:
+```javascript
+const timeline = gsap.timeline({ paused: true });
+
+// Image fades in (0s)
+timeline.to(image, { opacity: 1, duration: 0.6 }, 0);
+
+// Tags appear (0.05s)
+timeline.to(tags, {
+  clipPath: 'inset(0 0 0 0)',
+  duration: 0.5,
+  stagger: 0.05
+}, 0.05);
+
+// Title reveals (0.1s delay)
+timeline.to(titleWords, {
+  clipPath: 'inset(0 0 0 0)',
+  duration: 0.6,
+  stagger: 0.05
+}, 0.1);
+
+// Description (0.15s delay)
+timeline.to(descriptionWords, {
+  clipPath: 'inset(0 0 0 0)',
+  duration: 0.6,
+  stagger: 0.03
+}, 0.15);
+
+// Trigger on intersection
+observer.observe(card);
+```
+
+CARD STRUCTURE:
+```tsx
+<div className="featured-work-section">
+  <h2>Featured Work</h2>
+
+  <div className="grid grid-cols-1 md:grid-cols-2">
+    {MOCK_PROJECTS.filter(p => p.featured).map(project => (
+      <div key={project.id} className="project-card">
+        <img src={project.image} alt={project.title} />
+
+        <div className="tags">
+          {project.tags.map(tag => (
+            <span key={tag} className="tag reveal-text">{tag}</span>
+          ))}
+        </div>
+
+        <h3 className="title">
+          {project.title.split(' ').map((word, i) => (
+            <span key={i} className="reveal-text">{word}</span>
+          ))}
+        </h3>
+
+        <p className="description reveal-text">{project.description}</p>
+      </div>
+    ))}
+  </div>
+</div>
+```
+
+STRUCTURE:
+```tsx
+import gsap from 'gsap';
+import Splitting from 'splitting';
+import { useEffect, useRef } from 'react';
+
+export default function FeaturedWork() {
+  // Project card mapping
+  // Splitting initialization
+  // GSAP timeline per card
+  // Intersection Observer triggers
+  // Return featured work grid
+}
+```
+
+---
+
+## REQUIREMENTS FOR THIS STEP
+
+✅ ScrollRibbon renders smooth with no jank
+✅ Ribbon waves based on scroll velocity
+✅ ParallaxGrid has asymmetric layout with parallax
+✅ Card expansion/collapse works flawlessly
+✅ FeaturedWork cards have clip-path text reveals
+✅ All animations trigger on viewport intersection
+✅ Mobile responsive (no console errors)
+✅ 60+ FPS maintained in DevTools
+✅ All imports resolve
+
+---
+
+## WHAT'S NEXT
+
+After you finish this, you'll run:
+- STEP 3: UI components (Navigation, Footer, Cards, etc)
+- STEP 4: Pages and routing
+- STEP 5: Assets and animations
+
+---
+
+## WRITE COMPLETE, PRODUCTION-READY CODE NOW.

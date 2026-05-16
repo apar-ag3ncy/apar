@@ -1,0 +1,403 @@
+You are building a premium creative agency website. This is STEP 4 of 5.
+
+YOUR ONLY JOB: Create all pages and routing.
+
+ASSUMES COMPLETED: STEP 1 (Foundation) + STEP 2 (Sections) + STEP 3 (Components)
+
+---
+
+## STEP 4: PAGES & ROUTING
+
+Create 8 pages in app/ folder using Next.js 14+ App Router.
+
+All pages:
+- Fully typed TypeScript
+- Metadata (SEO)
+- Mobile responsive
+- Using created components + sections
+- Mock data from lib/constants.ts
+
+---
+
+### PAGE 1: app/layout.tsx
+
+Root layout wrapper.
+
+```tsx
+export const metadata: Metadata = {
+  title: 'Apar - Creative Agency',
+  description: 'Award-winning creative agency. Bold ideas, brought to life.',
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  // Wraps all pages
+  // Navigation component (sticky at top)
+  // {children}
+  // Footer component
+  // Import global CSS: @tailwind directives
+  // Fonts: Import from Google Fonts or local
+}
+```
+
+REQUIREMENTS:
+- Import Tailwind CSS
+- Import fonts (e.g., Sora, Inter)
+- Navigation + Footer outside {children}
+- Body class: antialiased, bg-white, text-black
+
+---
+
+### PAGE 2: app/page.tsx
+
+Home page.
+
+```tsx
+export const metadata: Metadata = {
+  title: 'Apar - Home | Creative Agency',
+};
+
+export default function Home() {
+  // Hero3D section (full viewport)
+  // Services section (3-4 service cards in grid)
+  // Featured Work section (2-3 featured projects)
+  // Client Logos / "As Seen In"
+  // Testimonials carousel
+  // HeroCallout CTA
+}
+```
+
+STRUCTURE:
+```tsx
+<main>
+  <Hero3D />
+
+  <section className="py-20">
+    <Container>
+      <Heading level="h2">Our Services</Heading>
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        {[
+          { icon: "🎨", title: "Design", description: "..." },
+          { icon: "💻", title: "Development", description: "..." },
+          { icon: "📱", title: "Strategy", description: "..." },
+        ].map(service => (
+          <ServiceCard key={service.title} {...service} />
+        ))}
+      </div>
+    </Container>
+  </section>
+
+  <FeaturedWork />
+  <ScrollRibbon />
+  <HeroCallout />
+</main>
+```
+
+---
+
+### PAGE 3: app/about/page.tsx
+
+About page.
+
+```tsx
+export const metadata: Metadata = {
+  title: 'About Apar | Creative Agency',
+};
+
+export default function About() {
+  // About header
+  // Story section (large text block)
+  // Team grid (4-6 team members with bios)
+  // Timeline / History
+  // Company values (3-4 key values)
+  // CTA button
+}
+```
+
+---
+
+### PAGE 4: app/services/page.tsx
+
+Services page.
+
+```tsx
+export const metadata: Metadata = {
+  title: 'Services | Apar Creative Agency',
+};
+
+export default function Services() {
+  // Hero section with title
+  // Service cards (6-8 detailed service cards)
+  // Each service has icon, title, description, features
+  // Process section (5-step process with icons)
+  // CTA section
+}
+```
+
+---
+
+### PAGE 5: app/portfolio/layout.tsx
+
+Layout for portfolio routes.
+
+```tsx
+export default function PortfolioLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <>
+      {/* Portfolio-specific header (optional) */}
+      {children}
+    </>
+  );
+}
+```
+
+---
+
+### PAGE 6: app/portfolio/[clientId]/page.tsx
+
+Dynamic client portfolio page.
+
+```tsx
+interface Params {
+  clientId: string;
+}
+
+export async function generateStaticParams() {
+  // Return array of { clientId: "client-1" }, { clientId: "client-2" }, etc
+  return MOCK_CLIENTS.map(client => ({ clientId: client.id }));
+}
+
+export default function ClientPortfolio({ params }: { params: Params }) {
+  const client = MOCK_CLIENTS.find(c => c.id === params.clientId);
+
+  return (
+    <main>
+      <section className="py-20">
+        <Container>
+          <Heading level="h1">{client.name}</Heading>
+          <p className="text-lg text-gray-600">{client.description}</p>
+        </Container>
+      </section>
+
+      {/* ClientWorkSection with horizontal scroll */}
+      <ClientWorkSection client={client} />
+
+      <HeroCallout />
+    </main>
+  );
+}
+```
+
+---
+
+### PAGE 7: app/projects/page.tsx
+
+Projects gallery / portfolio page.
+
+```tsx
+export const metadata: Metadata = {
+  title: 'Projects | Apar Creative Agency',
+};
+
+export default function Projects() {
+  // Hero section with title
+  // Filter buttons (by category)
+  // Project grid (masonry or standard grid)
+  // Each project links to detail page
+  // Responsive grid: 1 col mobile, 2 col tablet, 3 col desktop
+}
+```
+
+STRUCTURE:
+```tsx
+export default function Projects() {
+  const [filter, setFilter] = useState('All');
+
+  const filteredProjects = filter === 'All'
+    ? MOCK_PROJECTS
+    : MOCK_PROJECTS.filter(p => p.category === filter);
+
+  return (
+    <main>
+      <section className="py-20">
+        <Container>
+          <Heading level="h1">Our Projects</Heading>
+
+          <div className="flex gap-4 justify-center my-10">
+            {['All', 'Design', 'Development', 'Strategy'].map(cat => (
+              <button
+                key={cat}
+                onClick={() => setFilter(cat)}
+                className={filter === cat ? 'underline' : 'text-gray-500'}
+              >
+                {cat}
+              </button>
+            ))}
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {filteredProjects.map(project => (
+              <Link key={project.id} href={`/projects/${project.id}`}>
+                <ProjectCard project={project} />
+              </Link>
+            ))}
+          </div>
+        </Container>
+      </section>
+    </main>
+  );
+}
+```
+
+---
+
+### PAGE 8: app/projects/[id]/page.tsx
+
+Dynamic project detail page.
+
+```tsx
+interface Params {
+  id: string;
+}
+
+export async function generateStaticParams() {
+  return MOCK_PROJECTS.map(project => ({ id: project.id }));
+}
+
+export const metadata: Metadata = {
+  title: 'Project | Apar Creative Agency',
+};
+
+export default function ProjectDetail({ params }: { params: Params }) {
+  const project = MOCK_PROJECTS.find(p => p.id === params.id);
+
+  return (
+    <main>
+      {/* Hero section with large image */}
+      <section className="w-full h-[60vh] relative">
+        <img
+          src={project.image}
+          alt={project.title}
+          className="w-full h-full object-cover"
+        />
+      </section>
+
+      <section className="py-20">
+        <Container>
+          <Heading level="h1">{project.title}</Heading>
+          <p className="text-lg text-gray-600 my-4">{project.description}</p>
+
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 my-12">
+            {project.metrics?.map(m => (
+              <div key={m.label}>
+                <div className="text-3xl font-bold">{m.value}</div>
+                <div className="text-sm text-gray-600">{m.label}</div>
+              </div>
+            ))}
+          </div>
+
+          <div className="flex gap-2">
+            {project.tags.map(tag => (
+              <Badge key={tag} label={tag} />
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      <HeroCallout />
+    </main>
+  );
+}
+```
+
+---
+
+### PAGE 9: app/contact/page.tsx
+
+Contact page.
+
+```tsx
+export const metadata: Metadata = {
+  title: 'Contact | Apar Creative Agency',
+};
+
+export default function Contact() {
+  return (
+    <main>
+      <section className="py-20">
+        <Container>
+          <Heading level="h1">Get In Touch</Heading>
+          <p className="text-lg text-gray-600">Let's talk about your next project.</p>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-12 my-12">
+            <ContactForm />
+
+            <div>
+              <Heading level="h3">Contact Info</Heading>
+              <p>Email: hello@apar.agency</p>
+              <p>Phone: +1 (555) 123-4567</p>
+              <p>Location: San Francisco, CA</p>
+              <div className="mt-8">
+                <SocialLinks links={[
+                  { platform: 'LinkedIn', url: '#' },
+                  { platform: 'Twitter', url: '#' },
+                  { platform: 'Instagram', url: '#' },
+                ]} />
+              </div>
+            </div>
+          </div>
+        </Container>
+      </section>
+    </main>
+  );
+}
+```
+
+---
+
+## ROUTING STRUCTURE
+
+```
+app/
+  layout.tsx          (root layout)
+  page.tsx            (home, / route)
+  about/
+    page.tsx          (/about route)
+  services/
+    page.tsx          (/services route)
+  portfolio/
+    layout.tsx
+    [clientId]/
+      page.tsx        (/portfolio/[clientId] dynamic)
+  projects/
+    page.tsx          (/projects route)
+    [id]/
+      page.tsx        (/projects/[id] dynamic)
+  contact/
+    page.tsx          (/contact route)
+```
+
+---
+
+## REQUIREMENTS FOR THIS STEP
+
+✅ All 8 pages created
+✅ Root layout with Navigation + Footer
+✅ Dynamic routes use generateStaticParams
+✅ SEO metadata on each page
+✅ Mobile responsive
+✅ All links working
+✅ No console errors
+✅ Components imported correctly
+✅ Mock data rendering
+✅ Production-ready
+
+---
+
+## WHAT'S NEXT
+
+After you finish this, you'll run:
+- STEP 5: Assets and final polish (A-letter animation GIF + component)
+
+---
+
+## WRITE COMPLETE, PRODUCTION-READY CODE NOW.

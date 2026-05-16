@@ -1,0 +1,408 @@
+You are building a premium creative agency website. This is STEP 3 of 5.
+
+YOUR ONLY JOB: Create all 18 UI components.
+
+ASSUMES COMPLETED: STEP 1 (Foundation) + STEP 2 (Premium Sections)
+
+---
+
+## STEP 3: UI COMPONENTS
+
+Create these 18 components in components/ folder (not in sections/).
+
+All components:
+- Fully typed TypeScript
+- Styled with Tailwind CSS
+- Production-ready
+- Responsive (mobile-first)
+- No console errors
+
+---
+
+### COMPONENT 1: components/Navigation.tsx
+
+Navigation bar with animated A-letter logo (animated GIF we'll create later).
+
+```tsx
+export default function Navigation() {
+  // Fixed header
+  // Left: Animated A-logo (100x100px)
+  // Center: Nav links (Work, About, Services, Contact) with hover effects
+  // Right: CTA button ("Let's Talk")
+  // Mobile: hamburger menu, logo shrinks
+  // Sticky on scroll
+}
+```
+
+FEATURES:
+- Logo fades in on load
+- Nav links have underline hover effect
+- CTA button has hover state (scale + shadow)
+- Mobile hamburger menu
+- Responsive sizing
+
+---
+
+### COMPONENT 2: components/Footer.tsx
+
+Footer section.
+
+```tsx
+export default function Footer() {
+  // Container with dark background
+  // 4-column layout (desktop), stacked (mobile)
+  // Column 1: Logo + tagline
+  // Column 2: Services links
+  // Column 3: Portfolio links
+  // Column 4: Contact info + social links
+  // Bottom: Copyright + credits
+}
+```
+
+---
+
+### COMPONENT 3: components/HeroCallout.tsx
+
+Large call-to-action section between sections.
+
+```tsx
+export default function HeroCallout() {
+  // Centered container
+  // Large headline: "Let's build something extraordinary"
+  // Subheading with benefit statement
+  // Primary CTA button
+  // Optional secondary link
+}
+```
+
+---
+
+### COMPONENT 4: components/ServiceCard.tsx
+
+Reusable card for displaying a service.
+
+```tsx
+interface ServiceCardProps {
+  icon: string; // emoji or SVG
+  title: string;
+  description: string;
+  features: string[];
+}
+
+export default function ServiceCard({ icon, title, description, features }: ServiceCardProps) {
+  // Minimal card design
+  // Icon at top
+  // Title + description
+  // Features list
+  // Hover effect (shadow + scale)
+}
+```
+
+---
+
+### COMPONENT 5: components/ProjectCard.tsx
+
+Display a single project with image, title, tags, metrics.
+
+```tsx
+interface ProjectCardProps {
+  project: Project; // from types.ts
+  onClick?: () => void;
+}
+
+export default function ProjectCard({ project, onClick }: ProjectCardProps) {
+  // Image at top (hover: slight zoom)
+  // Category tag
+  // Title
+  // Description
+  // Tags list
+  // Metrics (if available)
+  // Optional click handler
+}
+```
+
+---
+
+### COMPONENT 6: components/Button.tsx
+
+Reusable button component.
+
+```tsx
+interface ButtonProps {
+  label: string;
+  onClick?: () => void;
+  variant?: 'primary' | 'secondary' | 'ghost';
+  size?: 'sm' | 'md' | 'lg';
+  disabled?: boolean;
+  className?: string;
+}
+
+export default function Button(props: ButtonProps) {
+  // Primary: dark bg, white text
+  // Secondary: white bg, dark text
+  // Ghost: transparent, border
+  // Hover: shadow + scale
+  // Focus: ring outline
+}
+```
+
+---
+
+### COMPONENT 7: components/Badge.tsx
+
+Small label/tag component.
+
+```tsx
+interface BadgeProps {
+  label: string;
+  variant?: 'default' | 'success' | 'warning' | 'error';
+  size?: 'sm' | 'md';
+}
+
+export default function Badge({ label, variant, size }: BadgeProps) {
+  // Rounded small container
+  // Colored backgrounds per variant
+  // Text centered
+}
+```
+
+---
+
+### COMPONENT 8: components/Card.tsx
+
+Generic card wrapper.
+
+```tsx
+interface CardProps {
+  children: React.ReactNode;
+  className?: string;
+  onClick?: () => void;
+}
+
+export default function Card({ children, className, onClick }: CardProps) {
+  // Rounded container
+  // Subtle shadow
+  // Padding
+  // Optional click handler
+}
+```
+
+---
+
+### COMPONENT 9: components/TextReveal.tsx
+
+GSAP-powered text reveal animation.
+
+```tsx
+interface TextRevealProps {
+  text: string;
+  delay?: number;
+  stagger?: number;
+  className?: string;
+}
+
+export default function TextReveal({ text, delay, stagger, className }: TextRevealProps) {
+  // Uses Splitting.js to break into words
+  // GSAP timeline for reveal
+  // clip-path animation from hidden to visible
+  // Staggered word entrance
+}
+```
+
+---
+
+### COMPONENT 10: components/ClientWorkSection.tsx
+
+Display works from a specific client in horizontal scroll.
+
+```tsx
+interface ClientWorkSectionProps {
+  client: Client; // from types.ts
+}
+
+export default function ClientWorkSection({ client }: ClientWorkSectionProps) {
+  // Large client name at top
+  // GSAP horizontal scroll container
+  // Project cards slide horizontally
+  // Snap behavior on scroll end
+  // Fade in/out at edges
+}
+```
+
+---
+
+### COMPONENT 11: components/Stats.tsx
+
+Display metrics/statistics.
+
+```tsx
+interface StatsProps {
+  stats: Array<{ label: string; value: string }>;
+}
+
+export default function Stats({ stats }: StatsProps) {
+  // 3-4 columns (desktop), stacked (mobile)
+  // Large value text, smaller label
+  // Optional animation on scroll (count-up)
+}
+```
+
+---
+
+### COMPONENT 12: components/Testimonial.tsx
+
+Client testimonial card.
+
+```tsx
+interface TestimonialProps {
+  quote: string;
+  author: string;
+  title: string;
+  image?: string;
+}
+
+export default function Testimonial({ quote, author, title, image }: TestimonialProps) {
+  // Quote marks decoration
+  // Quote text
+  // Author name + title
+  // Optional author image
+}
+```
+
+---
+
+### COMPONENT 13: components/ContactForm.tsx
+
+Simple contact form (name, email, message).
+
+```tsx
+export default function ContactForm() {
+  // Text input: name
+  // Email input: email
+  // Textarea: message
+  // Submit button
+  // Basic validation
+  // Success message on submit
+}
+```
+
+---
+
+### COMPONENT 14: components/SocialLinks.tsx
+
+Social media links/icons.
+
+```tsx
+interface SocialLinksProps {
+  links: Array<{ platform: string; url: string }>;
+  size?: 'sm' | 'md' | 'lg';
+}
+
+export default function SocialLinks({ links, size }: SocialLinksProps) {
+  // Icon links for LinkedIn, Twitter, Instagram, Dribbble, etc
+  // Hover effects
+}
+```
+
+---
+
+### COMPONENT 15: components/Container.tsx
+
+Layout wrapper for consistent max-width and padding.
+
+```tsx
+interface ContainerProps {
+  children: React.ReactNode;
+  className?: string;
+  maxWidth?: 'sm' | 'md' | 'lg' | 'xl';
+}
+
+export default function Container({ children, className, maxWidth }: ContainerProps) {
+  // Max-width constraint
+  // Horizontal padding on mobile
+  // Centered
+}
+```
+
+---
+
+### COMPONENT 16: components/Heading.tsx
+
+Reusable heading component with size variants.
+
+```tsx
+interface HeadingProps {
+  level: 'h1' | 'h2' | 'h3' | 'h4';
+  children: React.ReactNode;
+  className?: string;
+}
+
+export default function Heading({ level, children, className }: HeadingProps) {
+  // Renders appropriate HTML element
+  // Different font sizes per level
+  // Bold weight
+}
+```
+
+---
+
+### COMPONENT 17: components/Divider.tsx
+
+Visual separator.
+
+```tsx
+interface DividerProps {
+  className?: string;
+  orientation?: 'horizontal' | 'vertical';
+}
+
+export default function Divider({ className, orientation }: DividerProps) {
+  // Subtle line
+  // Optional custom styling
+}
+```
+
+---
+
+### COMPONENT 18: components/Skeleton.tsx
+
+Loading skeleton placeholder.
+
+```tsx
+interface SkeletonProps {
+  width?: string;
+  height?: string;
+  className?: string;
+}
+
+export default function Skeleton({ width, height, className }: SkeletonProps) {
+  // Gray placeholder box
+  // Pulse animation
+  // Customizable dimensions
+}
+```
+
+---
+
+## REQUIREMENTS FOR THIS STEP
+
+✅ All 18 components created
+✅ Fully typed TypeScript (no `any` types)
+✅ Tailwind styled (no CSS files)
+✅ Responsive mobile-first design
+✅ Components export correctly
+✅ No console errors or warnings
+✅ Hover/active states working
+✅ Production-ready code
+
+---
+
+## WHAT'S NEXT
+
+After you finish this, you'll run:
+- STEP 4: Pages and routing
+- STEP 5: Assets and animations
+
+---
+
+## WRITE COMPLETE, PRODUCTION-READY CODE NOW.

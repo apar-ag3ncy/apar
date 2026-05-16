@@ -1,0 +1,362 @@
+{
+  "projects": [
+    {
+      "id": "branding-saas",
+      "title": "SaaS Platform Brand Identity",
+      "category": "branding",
+      "description": "Complete brand redesign for a SaaS productivity tool",
+      "year": 2024,
+      "images": [
+        "https://images.unsplash.com/photo-1561070791-2526d30994b5?w=800&q=80",
+        "https://images.unsplash.com/photo-1552664730-d307ca884978?w=800&q=80"
+      ],
+      "featured": true,
+      "tags": ["branding", "identity", "saas"],
+      "metrics": {
+        "brand_recognition": "+45%",
+        "market_reach": "250K users"
+      }
+    },
+    {
+      "id": "marketing-ecommerce",
+      "title": "E-commerce Marketing Campaign",
+      "category": "marketing",
+      "description": "Strategic marketing campaign for online fashion retailer",
+      "year": 2024,
+      "images": [
+        "https://images.unsplash.com/photo-1557821552-17105176677c?w=800&q=80",
+        "https://images.unsplash.com/photo-1460925895917-adf4198c4c81?w=800&q=80"
+      ],
+      "featured": true,
+      "tags": ["marketing", "ecommerce", "digital"],
+      "metrics": {
+        "conversion_increase": "+67%",
+        "roi": "320%"
+      }
+    },
+    {
+      "id": "digital-fintech",
+      "title": "FinTech Platform Design",
+      "category": "digital",
+      "description": "Complete digital transformation for financial services platform",
+      "year": 2024,
+      "images": [
+        "https://images.unsplash.com/photo-1516534775068-bb571a5e901c?w=800&q=80",
+        "https://images.unsplash.com/photo-1611532736597-de2d4265fba3?w=800&q=80"
+      ],
+      "featured": true,
+      "tags": ["digital", "fintech", "ux"],
+      "metrics": {
+        "user_engagement": "+89%",
+        "retention_rate": "94%"
+      }
+    },
+    {
+      "id": "ai-content",
+      "title": "AI Content Generation Tool",
+      "category": "ai",
+      "description": "Created AI-powered content generation platform with custom model",
+      "year": 2024,
+      "images": [
+        "https://images.unsplash.com/photo-1677442d019cecf8e12a5ef3b9e48b1026273901?w=800&q=80",
+        "https://images.unsplash.com/photo-1620712014215-c8062df81c15?w=800&q=80"
+      ],
+      "featured": true,
+      "tags": ["ai", "technology", "innovation"],
+      "metrics": {
+        "users_generated": "500K+",
+        "content_created": "2M+ pieces"
+      }
+    }
+  ],
+  "portfolioClients": [
+    {
+      "id": "client-startups",
+      "name": "TechStart Co.",
+      "description": "Branding and go-to-market strategy for Series A tech startup",
+      "industry": "Technology",
+      "logo": "https://images.unsplash.com/photo-1552664730-d307ca884978?w=150&q=80",
+      "works": [
+        {
+          "id": "work-1-1",
+          "title": "Brand Identity System",
+          "category": "branding",
+          "description": "Complete brand identity including logo, colors, and typography guidelines",
+          "image": "https://images.unsplash.com/photo-1561070791-2526d30994b5?w=500&q=80",
+          "beforeAfter": {
+            "before": "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=500&q=80",
+            "after": "https://images.unsplash.com/photo-1561070791-2526d30994b5?w=500&q=80"
+          },
+          "metrics": {
+            "brand_recognition": "+45%",
+            "recall_rate": "82%"
+          },
+          "tags": ["branding", "identity", "logo"]
+        },
+        {
+          "id": "work-1-2",
+          "title": "Website Redesign",
+          "category": "digital",
+          "description": "Modern, responsive website reflecting new brand identity",
+          "image": "https://images.unsplash.com/photo-1559328007-f8d95f87cf5a?w=500&q=80",
+          "beforeAfter": {
+            "before": "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=500&q=80",
+            "after": "https://images.unsplash.com/photo-1559328007-f8d95f87cf5a?w=500&q=80"
+          },
+          "metrics": {
+            "traffic": "+120%",
+            "conversion": "+34%"
+          },
+          "tags": ["digital", "web", "responsive"]
+        },
+        {
+          "id": "work-1-3",
+          "title": "Launch Campaign",
+          "category": "marketing",
+          "description": "Multi-channel launch campaign across social, email, and paid ads",
+          "image": "https://images.unsplash.com/photo-1460925895917-adf4198c4c81?w=500&q=80",
+          "metrics": {
+            "reach": "500K+",
+            "leads_generated": "+450"
+          },
+          "tags": ["marketing", "campaign", "launch"]
+        },
+        {
+          "id": "work-1-4",
+          "title": "Brand Guidelines",
+          "category": "branding",
+          "description": "Comprehensive brand guidelines document for consistent implementation",
+          "image": "https://images.unsplash.com/photo-1561070791-2526d30994b5?w=500&q=80",
+          "metrics": {
+            "consistency_score": "100%",
+            "implementation_speed": "+60%"
+          },
+          "tags": ["branding", "guidelines", "documentation"]
+        },
+        {
+          "id": "work-1-5",
+          "title": "Social Media Strategy",
+          "category": "marketing",
+          "description": "12-month social media strategy and content calendar",
+          "image": "https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0?w=500&q=80",
+          "metrics": {
+            "engagement_rate": "+156%",
+            "follower_growth": "3x"
+          },
+          "tags": ["marketing", "social", "strategy"]
+        }
+      ]
+    },
+    {
+      "id": "client-fashion",
+      "name": "Luxe Fashion Brand",
+      "description": "Premium fashion brand positioning and digital transformation",
+      "industry": "Fashion & Retail",
+      "logo": "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=150&q=80",
+      "works": [
+        {
+          "id": "work-2-1",
+          "title": "Brand Repositioning",
+          "category": "branding",
+          "description": "Strategic repositioning from local to luxury global brand",
+          "image": "https://images.unsplash.com/photo-1575949541169-c9eade4d1f4f?w=500&q=80",
+          "beforeAfter": {
+            "before": "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=500&q=80",
+            "after": "https://images.unsplash.com/photo-1575949541169-c9eade4d1f4f?w=500&q=80"
+          },
+          "metrics": {
+            "market_position": "Luxury segment",
+            "price_increase": "+40%"
+          },
+          "tags": ["branding", "luxury", "positioning"]
+        },
+        {
+          "id": "work-2-2",
+          "title": "E-commerce Platform",
+          "category": "digital",
+          "description": "Luxury e-commerce experience with advanced features",
+          "image": "https://images.unsplash.com/photo-1557821552-17105176677c?w=500&q=80",
+          "metrics": {
+            "aov_increase": "+78%",
+            "cart_abandonment": "-45%"
+          },
+          "tags": ["digital", "ecommerce", "luxury"]
+        },
+        {
+          "id": "work-2-3",
+          "title": "Influencer Campaign",
+          "category": "marketing",
+          "description": "Luxury influencer partnership strategy and execution",
+          "image": "https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0?w=500&q=80",
+          "metrics": {
+            "impressions": "2M+",
+            "engagement_rate": "8.5%"
+          },
+          "tags": ["marketing", "influencer", "luxury"]
+        },
+        {
+          "id": "work-2-4",
+          "title": "Visual Identity",
+          "category": "branding",
+          "description": "Complete visual language for luxury brand expression",
+          "image": "https://images.unsplash.com/photo-1561070791-2526d30994b5?w=500&q=80",
+          "metrics": {
+            "brand_consistency": "98%",
+            "recognition_lift": "+63%"
+          },
+          "tags": ["branding", "visual", "identity"]
+        },
+        {
+          "id": "work-2-5",
+          "title": "Packaging Design",
+          "category": "branding",
+          "description": "Premium packaging design reflecting luxury positioning",
+          "image": "https://images.unsplash.com/photo-1599844867223-1db53db5f2b0?w=500&q=80",
+          "metrics": {
+            "unboxing_wow_factor": "9.2/10",
+            "social_sharing": "+250%"
+          },
+          "tags": ["branding", "packaging", "design"]
+        }
+      ]
+    },
+    {
+      "id": "client-healthtech",
+      "name": "HealthTech Innovation",
+      "description": "Healthcare technology startup scaling from MVP to enterprise",
+      "industry": "Healthcare & Technology",
+      "logo": "https://images.unsplash.com/photo-1576091160550-112173f7f869?w=150&q=80",
+      "works": [
+        {
+          "id": "work-3-1",
+          "title": "Product Branding",
+          "category": "branding",
+          "description": "Brand identity for healthcare SaaS product suite",
+          "image": "https://images.unsplash.com/photo-1576091160550-112173f7f869?w=500&q=80",
+          "metrics": {
+            "healthcare_provider_adoption": "500+",
+            "patient_reach": "100K+"
+          },
+          "tags": ["branding", "healthtech", "saas"]
+        },
+        {
+          "id": "work-3-2",
+          "title": "Platform UX/UI Design",
+          "category": "digital",
+          "description": "HIPAA-compliant healthcare platform design",
+          "image": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=500&q=80",
+          "metrics": {
+            "user_satisfaction": "4.8/5",
+            "task_completion": "+92%"
+          },
+          "tags": ["digital", "ux", "healthtech"]
+        },
+        {
+          "id": "work-3-3",
+          "title": "B2B Marketing Strategy",
+          "category": "marketing",
+          "description": "Enterprise healthcare provider marketing campaign",
+          "image": "https://images.unsplash.com/photo-1460925895917-adf4198c4c81?w=500&q=80",
+          "metrics": {
+            "pipeline_value": "$5M+",
+            "demo_requests": "+300%"
+          },
+          "tags": ["marketing", "b2b", "healthtech"]
+        },
+        {
+          "id": "work-3-4",
+          "title": "Patient App Design",
+          "category": "digital",
+          "description": "Mobile app for patient health management",
+          "image": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=500&q=80",
+          "metrics": {
+            "downloads": "50K+",
+            "daily_active_users": "15K"
+          },
+          "tags": ["digital", "mobile", "healthtech"]
+        },
+        {
+          "id": "work-3-5",
+          "title": "Content Marketing",
+          "category": "marketing",
+          "description": "Healthcare thought leadership content strategy",
+          "image": "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=500&q=80",
+          "metrics": {
+            "articles_published": "120+",
+            "organic_traffic": "+450%"
+          },
+          "tags": ["marketing", "content", "thought-leadership"]
+        }
+      ]
+    },
+    {
+      "id": "client-fintech",
+      "name": "FinTech Revolution",
+      "description": "Payment solutions platform disrupting financial services",
+      "industry": "Financial Technology",
+      "logo": "https://images.unsplash.com/photo-1516534775068-bb571a5e901c?w=150&q=80",
+      "works": [
+        {
+          "id": "work-4-1",
+          "title": "Brand Strategy",
+          "category": "branding",
+          "description": "Brand positioning for disruptive fintech platform",
+          "image": "https://images.unsplash.com/photo-1516534775068-bb571a5e901c?w=500&q=80",
+          "metrics": {
+            "market_awareness": "75%",
+            "brand_preference": "+55%"
+          },
+          "tags": ["branding", "fintech", "strategy"]
+        },
+        {
+          "id": "work-4-2",
+          "title": "Product Design System",
+          "category": "digital",
+          "description": "Comprehensive design system for fintech platform",
+          "image": "https://images.unsplash.com/photo-1611532736597-de2d4265fba3?w=500&q=80",
+          "metrics": {
+            "design_consistency": "100%",
+            "development_speed": "+40%"
+          },
+          "tags": ["digital", "design-system", "fintech"]
+        },
+        {
+          "id": "work-4-3",
+          "title": "Growth Marketing",
+          "category": "marketing",
+          "description": "Growth hacking strategy for fintech user acquisition",
+          "image": "https://images.unsplash.com/photo-1460925895917-adf4198c4c81?w=500&q=80",
+          "metrics": {
+            "user_acquisition": "100K+ monthly",
+            "cac_reduction": "-35%"
+          },
+          "tags": ["marketing", "growth", "acquisition"]
+        },
+        {
+          "id": "work-4-4",
+          "title": "Mobile App Design",
+          "category": "digital",
+          "description": "Mobile-first payment application design",
+          "image": "https://images.unsplash.com/photo-1555625619-ca7a0cdc93f8?w=500&q=80",
+          "metrics": {
+            "app_rating": "4.7/5",
+            "monthly_transactions": "$50M+"
+          },
+          "tags": ["digital", "mobile", "fintech"]
+        },
+        {
+          "id": "work-4-5",
+          "title": "Enterprise Onboarding",
+          "category": "digital",
+          "description": "B2B enterprise onboarding flow design",
+          "image": "https://images.unsplash.com/photo-1611532736597-de2d4265fba3?w=500&q=80",
+          "metrics": {
+            "onboarding_completion": "98%",
+            "time_to_value": "2 days"
+          },
+          "tags": ["digital", "b2b", "onboarding"]
+        }
+      ]
+    }
+  ]
+}

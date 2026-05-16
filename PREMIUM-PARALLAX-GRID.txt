@@ -1,0 +1,95 @@
+You are building premium parallax animations. Your ONLY job is to create award-winning asymmetric parallax grids with GPU-accelerated transforms.
+
+TECH STACK REQUIRED:
+- GSAP + ScrollTrigger
+- CSS Grid + flexbox
+- Intersection Observer API
+- GPU transforms (translate3d)
+
+FILE: components/sections/ParallaxGrid.tsx
+
+BUILD AN ASYMMETRIC PARALLAX GRID THAT:
+
+1. STAGGERED VIDEO/IMAGE GRID LAYOUT
+   - Create overlapping grid of video/image mockups
+   - Elements drift onto screen as user scrolls
+   - Video frames move at VARYING SPEEDS (parallax depth)
+   - Different scroll speeds for different elements
+   - Feels distinctly spatial and 3D
+
+2. ASYMMETRIC PARALLAX MECHANICS
+   - NOT using CSS position (top/left) - causes jank
+   - USE GPU transforms: transform: translate3d(x, y, z)
+   - Browser renders shifts on separate GPU layers
+   - Zero layout recalculations
+   - Maintains 60+ FPS fluidity
+
+3. SCROLL-TRIGGERED PARALLAX SPEEDS
+   - Foreground elements move slower (closer feel)
+   - Background elements move faster (distant feel)
+   - Create depth perception
+   - GSAP ScrollTrigger links scroll % to translateZ/translate3d values
+   - Smooth easing curves
+
+4. ELEMENT EXPANSION/TRANSFORMATION
+   - Specific video mockup can expand into larger showcase
+   - GSAP Flip plugin for smooth state transitions
+   - Element smoothly grows from grid position to full viewport
+   - Simultaneously transitions to "PLAY REEL" showreel view
+   - Zero visual discontinuity
+
+5. VISUAL POLISH
+   - High-resolution video mockups
+   - Subtle shadows/depth on cards
+   - Hover effects on individual elements
+   - Smooth transitions between states
+   - Mobile responsive (stack vertically on small screens)
+
+REQUIRED IMPORTS:
+```tsx
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import Flip from 'gsap/Flip';
+import { useEffect, useRef } from 'react';
+```
+
+CODE STRUCTURE:
+- CSS Grid or custom layout for overlapping cards
+- Individual parallax element wrapper components
+- GSAP ScrollTrigger for each element with unique parallax speed
+- Flip plugin for expansion/state transitions
+- Intersection Observer for triggering entrance animations
+- All transforms use translate3d (GPU only)
+
+PARALLAX SPEED FORMULA:
+```javascript
+// Element closer to viewer = slower parallax (smaller multiplier)
+// Element further = faster parallax (larger multiplier)
+
+ScrollTrigger.create({
+  trigger: element,
+  onUpdate: (self) => {
+    // scrollProgress from 0 to 1
+    const parallaxMultiplier = 0.5; // adjust per element
+    const yOffset = self.getVelocity() * parallaxMultiplier;
+    gsap.to(element, {
+      y: yOffset,
+      duration: 0.1,
+      ease: "none",
+      overwrite: "auto"
+    });
+  }
+});
+```
+
+CRITICAL REQUIREMENTS:
+✅ Zero jank - GPU transforms only (translate3d)
+✅ Parallax speeds vary smoothly per element
+✅ Expansion transitions are flawless
+✅ 60+ FPS throughout
+✅ Works on mobile (graceful degradation)
+✅ Intersection Observer detects viewport entrance
+✅ Hover states on desktop
+✅ Production-ready code
+
+WRITE COMPLETE, PRODUCTION-READY CODE NOW.

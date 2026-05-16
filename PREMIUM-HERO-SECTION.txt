@@ -1,0 +1,74 @@
+You are building a premium creative agency website. Your ONLY job is to create a world-class interactive 3D hero section that matches the reference video quality.
+
+TECH STACK REQUIRED:
+- Three.js + React Three Fiber (R3F)
+- Rapier.js for physics
+- GSAP for animation
+- Custom GLSL shaders
+- Lenis for smooth scrolling
+
+FILE: components/sections/Hero3D.tsx
+
+BUILD A FULLY INTERACTIVE 3D HERO THAT:
+
+1. LOADS A 3D SCENE WITH DYNAMIC OBJECTS
+   - Use Three.js canvas via R3F
+   - Create multiple 3D geometric shapes (boxes, spheres, or custom meshes)
+   - Apply matte textures with custom shader materials
+   - Implement proper lighting (ambient + directional lights)
+   - Set up camera with perspective view
+
+2. PHYSICS SIMULATION
+   - Integrate Rapier.js physics engine
+   - Each 3D object has a rigid body with collider
+   - Objects respond to gravity, friction, and collisions
+   - Invisible boundaries keep objects within viewport
+   - Real-time GPU physics calculations (not CPU)
+
+3. MOUSE PARALLAX INTERACTION
+   - Track mouse position on page
+   - Translate mouse movement into camera offset (subtle parallax)
+   - Use spring damping for smooth, inertia-based camera movement
+   - Quick mouse flicks = smooth deceleration (NOT snap)
+   - Interpolation using GSAP tweens or spring physics
+
+4. VISUAL POLISH
+   - Matte material with slight roughness
+   - Proper shadows and ambient occlusion
+   - Subtle lighting that emphasizes 3D depth
+   - Anti-aliasing enabled
+   - Responsive canvas sizing
+
+5. SCROLL INTEGRATION
+   - Hero scales and sinks away as user scrolls
+   - Lockstep with scroll progress
+   - Smooth easing curves (not linear)
+   - Hero eventually exits viewport
+
+REQUIRED IMPORTS:
+```tsx
+import { Canvas, useFrame, useThree } from '@react-three/fiber';
+import { Physics, RigidBody, CuboidCollider } from '@react-three/rapier';
+import gsap from 'gsap';
+import { useRef, useEffect, useState } from 'react';
+import * as THREE from 'three';
+```
+
+CODE STRUCTURE:
+- Main Hero3D component wraps Canvas
+- Physics component contains all rigid bodies
+- Custom shader for matte material
+- Mouse tracking hook
+- Scroll progress tracking
+- All animations GPU-accelerated (translate3d, no position changes)
+
+CRITICAL REQUIREMENTS:
+✅ Zero lag or jitter - GPU physics only
+✅ Smooth mouse inertia - spring damping interpolation
+✅ 60+ FPS performance - GPU transforms only
+✅ Collision detection works perfectly
+✅ Objects stay within bounds
+✅ Responsive to window resize
+✅ Production-ready code
+
+WRITE COMPLETE, PRODUCTION-READY CODE NOW.

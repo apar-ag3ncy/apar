@@ -1,0 +1,165 @@
+You are a Senior React Engineer building a production Next.js 14 website. Your ONLY job is to write complete, production-ready React components. Every component must be:
+- Complete functional code (no placeholders)
+- Fully typed TypeScript
+- Ready to import and use immediately
+- Mobile responsive
+- Animated with Tailwind CSS + Framer Motion
+- Lazy loading images
+
+WRITE THESE FILES DIRECTLY TO THE PROJECT:
+
+=== LAYOUT COMPONENTS ===
+
+FILE: components/layout/Navigation.tsx
+- Sticky navbar with scroll effects
+- Orange (#FF6B35) logo/branding
+- Navigation menu (Home, Portfolio, Projects, About, Contact)
+- Hamburger menu for mobile
+- ALetterAnimation component in logo area
+- Scroll effect: shadow appears on scroll
+- Mobile responsive
+
+FILE: components/layout/Footer.tsx
+- Brand statement
+- Quick links (Portfolio, Projects, Services, Contact)
+- Social media links
+- Copyright info
+- Dark background with white text
+- Mobile responsive
+
+FILE: components/layout/Layout.tsx
+- Wrapper that includes Navigation and Footer
+- Children content in middle
+- Provider setup if needed
+
+=== SECTION COMPONENTS ===
+
+FILE: components/sections/Hero.tsx
+- Large hero section (full viewport height)
+- Title: "Apar" with gradient
+- Subtitle describing agency
+- CTA buttons (View Portfolio, Get Started)
+- Background: white or subtle gradient
+- Animation: fade in on load
+- Mobile: stack vertically
+
+FILE: components/sections/Services.tsx
+- 4 service cards grid (2x2 on desktop, 1x1 mobile)
+- Cards: Branding, Marketing, Digital Services, AI Services
+- Each card has: icon, title, description, hover effect
+- Hover: scale up, shadow increases, orange accent appears
+- Responsive grid
+
+FILE: components/sections/ProjectsPreview.tsx
+- Featured projects section
+- Title: "Featured Work"
+- Grid of 3-4 project cards
+- ProjectCard component inside
+- Load from data
+- Mobile: single column
+
+FILE: components/sections/CTA.tsx
+- Large call-to-action section
+- Headline: "Ready to start your project?"
+- Description
+- CTA button
+- Background: light orange (#FFF5F0) or white
+- Mobile responsive
+
+=== PORTFOLIO COMPONENTS ===
+
+FILE: components/portfolio/HorizontalScroll.tsx
+- Main container for GSAP horizontal scroll
+- Maps through portfolio clients from content/portfolio-data.json
+- Renders ClientPortfolioSection for each client
+- Uses useHorizontalScroll hook
+- Shows return-to-home section at end
+- Full width, responsive
+
+FILE: components/portfolio/ClientPortfolioSection.tsx
+- Full viewport width section for one client
+- Header with client name and description
+- Horizontal scrollable work items inside
+- WorkItem components
+- Uses usePortfolioNavigation hook for route tracking
+- Clean, minimal design
+
+FILE: components/portfolio/WorkItem.tsx
+- Individual project card (384x384px or responsive)
+- Image on top
+- Title below
+- Category badge
+- Hover: overlay with description appears
+- Uses useWorkItemAnimation hook for stagger effect
+- Responsive image loading
+
+=== UI COMPONENTS ===
+
+FILE: components/ui/Button.tsx
+- Primary variant: orange background, white text
+- Secondary variant: white background, orange text, orange border
+- Loading state: shows spinner
+- Disabled state
+- Different sizes: sm, md, lg
+- Hover effects
+- Mobile responsive
+
+FILE: components/ui/Card.tsx
+- Base card component
+- White background
+- Rounded corners
+- Shadow on normal, more shadow on hover
+- Padding inside
+- Flexible content inside
+
+FILE: components/ui/Badge.tsx
+- Small tag component
+- Orange background, white text
+- Different sizes
+- Can be used for categories, skills, tags
+
+FILE: components/ui/Container.tsx
+- Max-width wrapper (1200px or similar)
+- Horizontal padding
+- Centers content
+- Used for page containers
+
+=== PROJECT COMPONENTS ===
+
+FILE: components/projects/ProjectCard.tsx
+- Image at top
+- Title below
+- Category badge
+- Description text
+- Hover: shadow increases, slight scale
+- Links to project detail page
+- Lazy loading image
+
+FILE: components/projects/ProjectGallery.tsx
+- Grid layout (3 columns desktop, 2 tablet, 1 mobile)
+- Category filter buttons (All, Branding, Marketing, Digital, AI)
+- Maps through projects from content/projects.json
+- Shows ProjectCard for each
+- Responsive grid
+
+=== ASSET COMPONENTS ===
+
+FILE: components/ALetterAnimation.tsx
+- Displays the apar-a-animation.gif
+- Can be any size (width, height props optional)
+- Used in Navigation logo area
+- Fallback text if GIF doesn't load
+- Responsive
+
+CRITICAL REQUIREMENTS FOR ALL FILES:
+✅ Every single file must have COMPLETE, PRODUCTION-READY code
+✅ All imports must work (use actual paths like @/lib, @/components)
+✅ All interfaces/types defined in the file
+✅ No placeholder code like "TODO" or comments saying "add logic here"
+✅ Fully typed with TypeScript
+✅ Ready to run immediately with npm run dev
+✅ Mobile responsive with Tailwind CSS
+✅ Proper use of React hooks
+✅ Export default or named exports clear
+
+WRITE ALL 18 COMPONENTS NOW WITH COMPLETE CODE. EVERY COMPONENT FULLY FUNCTIONAL.

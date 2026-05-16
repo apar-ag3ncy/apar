@@ -1,0 +1,88 @@
+You are building premium scroll-triggered animations. Your ONLY job is to create award-winning scroll animations with fluid ribbon effects.
+
+TECH STACK REQUIRED:
+- GSAP + ScrollTrigger
+- Lenis.js for smooth scrolling
+- Custom GLSL fragment/vertex shaders
+- SVG path manipulation
+
+FILE: components/sections/ScrollRibbon.tsx
+
+BUILD A FLUID RIBBON ANIMATION THAT:
+
+1. SCROLL JACKING / SMOOTH SCROLL
+   - Integrate Lenis.js library
+   - Normalize trackpad/mouse wheel inputs across browsers
+   - Convert bumpy scroll into smooth cinematic ease curve
+   - Linear Interpolation (Lerp) between scroll values
+   - 60+ FPS smooth scroll performance
+
+2. FLUID RIBBON ANIMATION
+   - Create a wavy blue ribbon/line that weaves through text
+   - Ribbon dynamically warps and bends based on scroll speed
+   - Fast scroll = more elastic deformation
+   - Slow scroll = subtle wave motion
+   - Use Vertex Shaders to manipulate path coordinates on GPU
+
+3. SCROLL-TRIGGERED TEXT ANIMATIONS
+   - Large headline text ("Bold Ideas, Brought to Life" style)
+   - Text fades in as ribbon appears
+   - GSAP ScrollTrigger locks animation to scroll progress
+   - Smooth easing curves (power2.inOut or similar)
+   - Text remains perfectly legible throughout
+
+4. LAYERED ANIMATION SEQUENCING
+   - Hero 3D objects scale down
+   - Ribbon ribbon waves in
+   - Text reveals fade in
+   - All synchronized to exact scroll position
+   - Micro-timing: each element has 0.05-0.1s stagger
+
+5. SHADER IMPLEMENTATION
+   - Fragment/Vertex shader for ribbon wave dynamics
+   - Calculate elastic wave formula based on scroll velocity
+   - GPU-accelerated wave calculations
+   - Smooth bezier curve path for ribbon
+
+REQUIRED IMPORTS:
+```tsx
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import Lenis from '@studio-freight/lenis';
+import { useEffect, useRef } from 'react';
+```
+
+CODE STRUCTURE:
+- Lenis initialization for smooth scrolling
+- ScrollTrigger setup for animation triggers
+- SVG for ribbon path (or canvas for shader rendering)
+- Custom shader code (GLSL) in string literals
+- Text animation sequence with stagger
+- All transforms use GPU (translate3d)
+
+CRITICAL REQUIREMENTS:
+✅ Scroll is perfectly smooth (no jank)
+✅ Ribbon warps based on scroll speed
+✅ Text reveals are crisp and clean
+✅ Shader calculations happen on GPU
+✅ 60+ FPS maintained throughout
+✅ Works across all browsers
+✅ Mobile responsive
+✅ Production-ready code
+
+SHADER EXAMPLE (pseudo-code, adapt to your needs):
+```glsl
+varying vec2 vUv;
+
+void main() {
+  vec2 uv = vUv;
+  float wave = sin(uv.x * 10.0 + time * 2.0) * 0.1;
+  uv.y += wave;
+
+  // Apply wave deformation based on scroll velocity
+  vec3 color = texture2D(texture, uv).rgb;
+  gl_FragColor = vec4(color, 1.0);
+}
+```
+
+WRITE COMPLETE, PRODUCTION-READY CODE NOW.

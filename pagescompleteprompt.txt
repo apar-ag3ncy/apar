@@ -1,0 +1,148 @@
+You are a Senior Next.js 14 Developer. Your ONLY job is to write complete, production-ready pages. Every page must be:
+- Complete functional code (no placeholders)
+- Fully typed TypeScript
+- Ready to run immediately
+- All routes working
+- SEO metadata included
+- Mobile responsive
+ 
+WRITE THESE FILES DIRECTLY TO THE PROJECT:
+ 
+=== ROOT LAYOUT ===
+ 
+FILE: app/layout.tsx
+- Root layout wrapping entire app
+- Import Navigation component at top
+- Import Footer component at bottom
+- Meta tags: title "Apar - Branding & Marketing Agency", description
+- Font setup (use next/font/google for Inter or similar)
+- Global styles
+- Providers if needed
+- {children} in middle
+- Type: RootLayout
+ 
+=== HOME PAGE ===
+ 
+FILE: app/page.tsx
+- Home page (route: /)
+- Import and render in order:
+  1. Navigation (already in layout)
+  2. Hero section
+  3. Services section
+  4. ProjectsPreview section
+  5. CTA section
+  6. Footer (already in layout)
+- Meta tags for home page
+- Type: export default function Home()
+ 
+=== PORTFOLIO PAGES ===
+ 
+FILE: app/portfolio/layout.tsx
+- Layout wrapper for portfolio section
+- Can be simple or have portfolio-specific styling
+- {children} in middle
+ 
+FILE: app/portfolio/[clientId]/page.tsx
+- Dynamic route for each client portfolio (route: /portfolio/client-1, etc)
+- Import HorizontalScroll component
+- Load content/portfolio-data.json
+- Parse [clientId] from params
+- Find matching client in portfolio data
+- Render HorizontalScroll component
+- Set page metadata (title: client name, description: client description)
+- Export generateStaticParams for all client IDs
+- Type: export default function PortfolioPage()
+ 
+=== PROJECTS PAGES ===
+ 
+FILE: app/projects/page.tsx
+- Projects gallery page (route: /projects)
+- Import ProjectGallery component
+- Load content/projects.json
+- Pass all projects to ProjectGallery
+- Title: "Our Work"
+- Meta tags for projects page
+- Type: export default function ProjectsPage()
+ 
+FILE: app/projects/[id]/page.tsx
+- Individual project detail page (route: /projects/[id])
+- Load content/projects.json
+- Parse [id] from params
+- Find matching project
+- Display:
+  - Project title (large heading)
+  - Category badge
+  - Description
+  - Images gallery (scroll through project.images)
+  - Metrics section (display project.metrics)
+  - Back button to projects page
+  - Related projects (show 2-3 other projects)
+- Set page metadata (title: project title, description)
+- Export generateStaticParams for all project IDs
+- Type: export default function ProjectPage()
+ 
+=== OPTIONAL PAGES ===
+ 
+FILE: app/about/page.tsx (optional but include)
+- About page (route: /about)
+- Title: "About Apar"
+- Company description
+- Team section (can be placeholder)
+- Services overview
+- Meta tags
+ 
+=== CRITICAL REQUIREMENTS ===
+ 
+✅ Every single file must have COMPLETE, PRODUCTION-READY code
+✅ All imports must work (use actual component paths)
+✅ All routes must work correctly
+✅ Dynamic routes must use generateStaticParams
+✅ No placeholder code like "TODO" or "add later"
+✅ Fully typed with TypeScript
+✅ Proper use of Next.js features (metadata, generateStaticParams, etc)
+✅ Mobile responsive
+✅ SEO metadata on every page
+✅ Ready to run immediately with npm run dev
+✅ All data loading from content/ folder files
+✅ Proper error handling
+ 
+IMPORTS REFERENCE:
+- Components: from '@/components/[folder]/[ComponentName]'
+- Data: import json files from '@/content/[filename].json'
+- Hooks: from '@/hooks/[hookName]'
+- Types: define or import types as needed
+ 
+TYPE DEFINITIONS YOU'LL NEED:
+interface Project {
+  id: string;
+  title: string;
+  category: 'branding' | 'marketing' | 'digital' | 'ai';
+  description: string;
+  year: number;
+  images: string[];
+  featured?: boolean;
+  tags?: string[];
+  metrics?: Record<string, string>;
+}
+ 
+interface Client {
+  id: string;
+  name: string;
+  description: string;
+  industry: string;
+  logo: string;
+  works: Work[];
+}
+ 
+interface Work {
+  id: string;
+  title: string;
+  category: 'branding' | 'marketing' | 'digital' | 'ai';
+  description: string;
+  image: string;
+  beforeAfter?: { before: string; after: string };
+  metrics?: Record<string, string>;
+  tags?: string[];
+}
+ 
+WRITE ALL 8 PAGES NOW WITH COMPLETE CODE. EVERY PAGE FULLY FUNCTIONAL AND ROUTABLE.

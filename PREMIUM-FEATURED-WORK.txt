@@ -1,0 +1,136 @@
+You are building premium text animations. Your ONLY job is to create award-winning stagger reveals with clip-path text animations.
+
+TECH STACK REQUIRED:
+- GSAP + ScrollTrigger
+- Splitting.js for text manipulation
+- clip-path CSS property
+- Intersection Observer API
+
+FILE: components/sections/FeaturedWork.tsx
+
+BUILD A FEATURED WORK SECTION THAT:
+
+1. STAGGER REVEAL ENTRANCE ANIMATION
+   - Project cards enter viewport one at a time
+   - NOT all at once (looks chaotic)
+   - Micro-delay between each element: 0.05-0.1 seconds
+   - Creates intentional, editorial feel
+   - Professional polish
+
+2. CLIP-PATH TEXT REVEALS
+   - Text slides up from invisible bounding box
+   - Uses CSS clip-path property
+   - Text appears to push up from below
+   - Create individual <span> tags per word/line
+   - Animate clip-path from clip-path: inset(100% 0 0 0) to inset(0 0 0 0)
+
+3. MULTI-LAYER PROJECT CARD ANIMATIONS
+   - Image reveals first (with fade-in)
+   - Category text tags follow (0.05s delay)
+   - Bold typography titles follow (0.1s delay)
+   - Description text follows (0.15s delay)
+   - Each layer has its own easing curve
+
+4. INTERSECTION OBSERVER TRIGGER
+   - Detect when project card crosses viewport
+   - Only trigger animation when card is visible
+   - Prevents offscreen animations
+   - Smooth trigger behavior
+
+5. VISUAL LAYOUT
+   - Minimalist 2-column layout (desktop)
+   - Single column mobile
+   - High-resolution image mockups
+   - Bold typography hierarchy
+   - Clean whitespace
+
+REQUIRED IMPORTS:
+```tsx
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import Splitting from 'splitting';
+import { useEffect, useRef } from 'react';
+```
+
+CODE STRUCTURE:
+- ProjectCard component with image, tags, title, description
+- Splitting.js automatically breaks text into <span> per word
+- GSAP timeline for staggered animations
+- Intersection Observer for viewport detection
+- clip-path CSS applied via GSAP
+
+TEXT REVEAL PATTERN:
+```javascript
+// Using Splitting.js to break text into words
+const result = Splitting({ target: textElement, by: 'words' });
+
+// Animate each word sliding up
+gsap.to(result.words, {
+  duration: 0.6,
+  clipPath: 'inset(0 0 0 0)',
+  stagger: 0.05,
+  ease: 'power2.out'
+});
+```
+
+CLIP-PATH INITIAL STATE (CSS):
+```css
+.reveal-text {
+  clip-path: inset(100% 0 0 0);
+}
+```
+
+STAGGER TIMING SEQUENCE:
+```javascript
+const timeline = gsap.timeline({ paused: true });
+
+// Image fades in
+timeline.to(image, { opacity: 1, duration: 0.6 }, 0);
+
+// Tags appear (0.05s stagger)
+timeline.to(tags, {
+  clipPath: 'inset(0 0 0 0)',
+  duration: 0.5,
+  stagger: 0.05
+}, 0.05);
+
+// Title reveals (0.1s delay)
+timeline.to(title, {
+  clipPath: 'inset(0 0 0 0)',
+  duration: 0.6,
+  stagger: 0.05
+}, 0.1);
+
+// Description (0.15s delay)
+timeline.to(description, {
+  clipPath: 'inset(0 0 0 0)',
+  duration: 0.6,
+  stagger: 0.03
+}, 0.15);
+```
+
+INTERSECTION OBSERVER:
+```javascript
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      timeline.play();
+      observer.unobserve(entry.target);
+    }
+  });
+});
+
+observer.observe(cardElement);
+```
+
+CRITICAL REQUIREMENTS:
+✅ Stagger reveals look polished and intentional
+✅ Clip-path animations are smooth and crisp
+✅ Text slides up naturally from bounding box
+✅ Timing sequence feels editorial/professional
+✅ Only animates when visible (Intersection Observer)
+✅ Mobile responsive layout
+✅ 60+ FPS performance
+✅ Production-ready code
+
+WRITE COMPLETE, PRODUCTION-READY CODE NOW.

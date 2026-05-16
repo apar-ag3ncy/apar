@@ -1,0 +1,119 @@
+You are a Creative Asset Developer. Your ONLY job is to create the A-letter animation asset. Create COMPLETE, production-ready files.
+
+CREATE THESE FILES:
+
+=== ANIMATED A-LETTER GIF ===
+
+FILE: public/animations/apar-a-animation.gif
+- Animated GIF showing letter A transforming through 8 languages
+- Dimensions: 400x400px
+- Colors: Orange #FF6B35 on white background
+- Smoothness: 60fps equivalent quality
+- File size: optimized, < 500KB
+- Loop: seamless, total duration ~10 seconds
+
+ANIMATION SEQUENCE:
+1. English A (Latin) - 1 second
+2. Hindi अ (Devanagari) - transition 0.4s, display 1s
+3. Gujarati આ (Gujarati script) - transition 0.4s, display 1s
+4. Tamil அ (Tamil script) - transition 0.4s, display 1s
+5. Telugu ఆ (Telugu script) - transition 0.4s, display 1s
+6. Bengali অ (Bengali script) - transition 0.4s, display 1s
+7. French À (with accent) - transition 0.4s, display 1s
+8. Spanish A - transition 0.4s, display 1s
+9. Back to English A (loop)
+
+ANIMATION STYLE:
+- Smooth morphing/morphing transitions between letters
+- Each letter centered in frame
+- High quality, crisp edges
+- Consistent sizing across all variants
+- Professional appearance
+- Seamless infinite loop
+
+=== ALTERNATIVE FORMAT ===
+
+FILE: public/animations/apar-a-animation.webp
+- Same animation as GIF
+- WebP format for better compression
+- < 300KB file size
+
+=== REACT COMPONENT ===
+
+FILE: components/ALetterAnimation.tsx
+- React component that displays the GIF
+- Props:
+  - width?: number (default 100)
+  - height?: number (default 100)
+  - className?: string
+  - alt?: string
+- Shows the GIF image
+- Fallback text: "Apar" if image doesn't load
+- Responsive sizing
+- Fully typed TypeScript
+- Export as default
+
+Example usage:
+```tsx
+<ALetterAnimation width={120} height={120} />
+```
+
+Complete component code:
+```tsx
+'use client';
+
+import Image from 'next/image';
+
+interface ALetterAnimationProps {
+  width?: number;
+  height?: number;
+  className?: string;
+  alt?: string;
+}
+
+export default function ALetterAnimation({
+  width = 100,
+  height = 100,
+  className = '',
+  alt = 'Apar Letter Animation',
+}: ALetterAnimationProps) {
+  return (
+    <div className={`relative ${className}`} style={{ width, height }}>
+      <Image
+        src="/animations/apar-a-animation.gif"
+        alt={alt}
+        width={width}
+        height={height}
+        priority
+        unoptimized
+        className="w-full h-full object-contain"
+      />
+    </div>
+  );
+}
+```
+
+=== CREATION METHOD ===
+
+You can create the GIF using:
+1. HTML Canvas API with JavaScript animation
+2. SVG animation rendered and exported
+3. FFmpeg to convert MP4/WebP to GIF
+4. Python PIL/Pillow library
+5. Any animation tool that can export as GIF
+
+If you cannot directly create image files, provide:
+- Complete HTML/Canvas code that generates the animation
+- Complete JavaScript to export as GIF
+- Instructions on how to run and generate the files
+
+=== CRITICAL REQUIREMENTS ===
+
+✅ Complete animation files (GIF and WebP)
+✅ Complete React component code
+✅ All files production-ready
+✅ High quality, optimized files
+✅ Mobile responsive component
+✅ Ready to use immediately
+
+CREATE ALL FILES NOW. PROVIDE COMPLETE ASSETS AND CODE.

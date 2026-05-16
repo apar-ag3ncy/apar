@@ -1,0 +1,155 @@
+You are building a premium creative agency website. This is STEP 1 of 5.
+
+YOUR ONLY JOB: Create project foundation and Hero3D section.
+
+---
+
+## CRITICAL: RUN THESE SETUP COMMANDS FIRST
+
+Before writing code, you MUST run these in the project root:
+
+```bash
+npm install gsap three @react-three/fiber @react-three/rapier @studio-freight/lenis splitting
+```
+
+---
+
+## STEP 1: FOUNDATION & HERO3D
+
+### 1. Create folder structure
+
+```
+components/
+  sections/          (create this folder)
+  shared/           (create this folder)
+content/
+  projects.json     (we'll copy mock data here later)
+public/
+  animations/       (create this folder)
+```
+
+### 2. Create components/sections/Hero3D.tsx
+
+This is a THREE.JS + REACT THREE FIBER physics simulation with mouse parallax.
+
+REQUIREMENTS:
+- Canvas wrapper using @react-three/fiber
+- Rapier.js physics engine with RigidBody components
+- 5-8 dynamic 3D geometric shapes (boxes, spheres, octahedrons)
+- Matte shader material (custom GLSL)
+- Proper lighting (ambient + directional)
+- Mouse tracking for parallax camera offset
+- Spring damping interpolation (smooth inertia, NOT snap)
+- Scroll-triggered scaling (hero shrinks as user scrolls)
+- Responsive canvas sizing
+- GPU-only transforms (translate3d, NO position changes)
+- 60+ FPS performance
+
+STRUCTURE:
+```tsx
+import { Canvas, useFrame, useThree } from '@react-three/fiber';
+import { Physics, RigidBody, CuboidCollider } from '@react-three/rapier';
+import gsap from 'gsap';
+import { useRef, useEffect, useState } from 'react';
+import * as THREE from 'three';
+
+export default function Hero3D() {
+  // Mouse tracking hook
+  // Physics setup
+  // Spring damping interpolation
+  // Scroll listener
+  // Return Canvas + Physics setup
+}
+```
+
+KEY FEATURES:
+✅ Physics objects fall and bounce
+✅ Mouse parallax with smooth spring damping
+✅ Objects stay within viewport bounds (invisible colliders)
+✅ Scroll progress linked to hero scale (0 → 0.5x)
+✅ Responsive to window resize
+✅ Production-ready matte shader
+
+---
+
+## STEP 2: Create components/shared/types.ts
+
+```typescript
+export interface Project {
+  id: string;
+  title: string;
+  category: string;
+  image: string;
+  description: string;
+  tags: string[];
+  featured: boolean;
+  metrics?: {
+    label: string;
+    value: string;
+  }[];
+}
+
+export interface Client {
+  id: string;
+  name: string;
+  logo: string;
+  works: Project[];
+}
+```
+
+---
+
+## STEP 3: Create lib/constants.ts
+
+Mock data for testing (we'll replace this later):
+
+```typescript
+export const MOCK_PROJECTS = [
+  {
+    id: "1",
+    title: "TechStart Dashboard Redesign",
+    category: "UI/UX Design",
+    image: "https://images.unsplash.com/photo-1460925895917-adf4e565db13",
+    description: "Complete dashboard overhaul",
+    tags: ["Design", "Dashboard", "SaaS"],
+    featured: true,
+  },
+  // ... (add 10-15 more sample projects)
+];
+
+export const MOCK_CLIENTS = [
+  {
+    id: "client-1",
+    name: "TechStart",
+    logo: "https://images.unsplash.com/photo-1552664730-d307ca884978",
+    works: [MOCK_PROJECTS[0], MOCK_PROJECTS[1]],
+  },
+  // ... (add 3-4 more sample clients)
+];
+```
+
+---
+
+## REQUIREMENTS FOR THIS STEP
+
+✅ Hero3D component renders without errors
+✅ Physics engine initialized
+✅ Mouse parallax smooth and responsive
+✅ Scroll detection working (open DevTools console, verify scroll events)
+✅ Types file created
+✅ Mock data created
+✅ All imports resolve correctly
+
+---
+
+## WHAT'S NEXT
+
+After you finish this, you'll run:
+- STEP 2: Premium animation sections (ScrollRibbon, ParallaxGrid, FeaturedWork)
+- STEP 3: UI components (Navigation, Footer, Cards, etc)
+- STEP 4: Pages and routing
+- STEP 5: Assets and animations
+
+---
+
+## WRITE COMPLETE, PRODUCTION-READY CODE NOW.

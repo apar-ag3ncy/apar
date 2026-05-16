@@ -1,0 +1,8 @@
+.DS_Store
+apar-website/
+node_modules/
+.env
+.env.local
+.env.*.local
+.vscode/
+*.log
